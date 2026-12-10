@@ -50,7 +50,6 @@
       font-size: 16px;
     }
 
-    /* 상단 헤더 및 진행 바 */
     .top-header {
       position: sticky;
       top: 0;
@@ -177,7 +176,6 @@
       border-style: dashed;
     }
 
-    /* 메인 컨테이너 */
     .container {
       max-width: 1080px;
       margin: 0 auto;
@@ -198,7 +196,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 히어로 배너 */
     .hero-card {
       background: linear-gradient(135deg, #2b45b8 0%, #4c36c7 55%, #0ca678 100%);
       color: #ffffff;
@@ -241,7 +238,6 @@
       gap: 12px;
     }
 
-    /* 공통 버튼 스타일 */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -313,7 +309,6 @@
       transform: none;
     }
 
-    /* 카드 및 그리드 */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -363,7 +358,456 @@
       gap: 16px;
     }
 
-    /* 관계 다이어그램(AI vs 기계학습) */
+    .venn-box {
+      background: #f8faff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .venn-outer {
+      border: 3px solid var(--primary);
+      background: rgba(59, 91, 219, 0.06);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .venn-outer-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .venn-inner {
+      border: 3px dashed var(--secondary);
+      background: rgba(12, 166, 120, 0.10);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .venn-inner-label {
+      font-weight: 800;
+      color: var(--secondary-dark);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .example-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .case-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .case-card:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .case-card h3 {<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은영쌤의 정보나라 | 인공지능과 문제해결 - 기계학습(Machine Learning)</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3ff;
+      --bg-accent-soft: #e6fcf5;
+      --primary: #3b5bdb;
+      --primary-dark: #2b45b8;
+      --secondary: #0ca678;
+      --secondary-dark: #098560;
+      --accent: #7048e8;
+      --warning: #e67700;
+      --warning-bg: #fff9db;
+      --danger: #c92a2a;
+      --danger-bg: #fff5f5;
+      --success: #087f5b;
+      --success-bg: #ebfbee;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #dbe4f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 10px 28px rgba(59, 91, 219, 0.10);
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #eef3ff 0%, #f4f7fb 280px, #f8fafc 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(59, 91, 219, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 46px;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(59, 91, 219, 0.25);
+    }
+
+    .nav-btn.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border-style: dashed;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #2b45b8 0%, #4c36c7 55%, #0ca678 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.28;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 780px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 48px;
+      text-decoration: none;
+    }
+
+    .btn:focus-visible,
+    .nav-btn:focus-visible,
+    .option-btn:focus-visible,
+    .typing-input:focus-visible {
+      outline: 3px solid #f59f00;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover:not(:disabled) {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--secondary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-heading p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
     .venn-box {
       background: #f8faff;
       border: 2px solid #cbd5e1;
@@ -466,7 +910,6 @@
       color: var(--text-muted);
     }
 
-    /* 핵심 이론 8개념 카드 */
     .concept-selector {
       display: flex;
       flex-wrap: wrap;
@@ -598,7 +1041,6 @@
       color: var(--success);
     }
 
-    /* 퀴즈 스타일 */
     .quiz-scoreboard {
       display: flex;
       align-items: center;
@@ -794,7 +1236,6 @@
       font-weight: 600;
     }
 
-    /* 타자게임 스타일 */
     .lock-banner {
       background: var(--warning-bg);
       border: 2px solid #fcc419;
@@ -990,8 +1431,88 @@
       border-top: 1px solid var(--border);
     }
 
+    .student-info-bar {
+      max-width: 600px;
+      margin: 0 auto 18px;
+      padding: 14px 16px;
+      background: #f8faff;
+      border: 1.5px solid #c5d5ff;
+      border-radius: var(--radius-sm);
+      text-align: left;
+    }
 
-    /* 타자게임 속도 지표 스타일 */
+    .student-info-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .student-info-fields {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .student-field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .student-field-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .student-field-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .sheet-submit-status {
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+    }
+
+    .sheet-submit-status.ok {
+      background: var(--success-bg);
+      border-color: #69db7c;
+      color: var(--success);
+    }
+
+    .sheet-submit-status.err {
+      background: var(--danger-bg);
+      border-color: #ffa8a8;
+      color: var(--danger);
+    }
+
+    .sheet-submit-status.warn {
+      background: var(--warning-bg);
+      border-color: #ffd43b;
+      color: #7c3f00;
+    }
+
+    @media (max-width: 720px) {
+      .student-info-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .typing-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1034,7 +1555,6 @@
       }
     }
 
-    /* 반응형 디자인 */
     @media (max-width: 900px) {
       .grid-4 {
         grid-template-columns: repeat(2, 1fr);
@@ -1106,7 +1626,6 @@
   </header>
 
   <main class="container" id="mainContent">
-    <!-- ① 도입 섹션 -->
     <section id="sec-intro" class="section-panel active" aria-labelledby="introTitle">
       <div class="hero-card">
         <span class="hero-tag">은영쌤의 정보나라 · 인공지능과 문제해결</span>
@@ -1212,7 +1731,6 @@
       </div>
     </section>
 
-    <!-- ② 핵심 이론 학습 섹션 -->
     <section id="sec-theory" class="section-panel" aria-labelledby="theoryTitle">
       <div class="card">
         <div class="section-heading">
@@ -1239,7 +1757,6 @@
       </div>
     </section>
 
-    <!-- ③ 학습 확인 퀴즈 섹션 -->
     <section id="sec-quiz" class="section-panel" aria-labelledby="quizTitle">
       <div class="card">
         <div class="section-heading">
@@ -1284,7 +1801,6 @@
       </div>
     </section>
 
-    <!-- ④ 최종 미션: 핵심 용어 타자게임 섹션 -->
     <section id="sec-typing" class="section-panel" aria-labelledby="typingTitle">
       <div class="card">
         <div class="section-heading">
@@ -1331,6 +1847,32 @@
             </div>
           </div>
 
+          <div class="student-info-bar" aria-label="제출자 정보 입력">
+            <div class="student-info-title">제출자 정보 (타자게임 완료 시 구글 시트로 전송됩니다)</div>
+            <div class="student-info-fields">
+              <div class="student-field-group">
+                <label for="studentIdInput">학번</label>
+                <input
+                  type="text"
+                  id="studentIdInput"
+                  class="student-field-input"
+                  placeholder="예: 10205"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="student-field-group">
+                <label for="studentNameInput">이름</label>
+                <input
+                  type="text"
+                  id="studentNameInput"
+                  class="student-field-input"
+                  placeholder="예: 홍길동"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
           <div id="typingActiveArea">
             <div class="target-word-card">
               <div class="target-word-label" id="typingWordIndexLabel">1번째 핵심 용어</div>
@@ -1365,10 +1907,16 @@
             <p style="margin: 0 0 14px; color: #1e293b;">
               퀴즈 8문제를 모두 맞힌 데 이어 기계학습 핵심 용어 10개 타자 미션까지 멋지게 완수했습니다. 오늘 배운 개념들을 친구들에게도 설명해 보세요!
             </p>
-            <p id="typingFinalSummary" style="margin: 0 0 18px; font-weight: 800; color: var(--primary-dark); background: rgba(255,255,255,0.8); padding: 10px 14px; border-radius: 10px;">
+            <p id="typingFinalSummary" style="margin: 0 0 12px; font-weight: 800; color: var(--primary-dark); background: rgba(255,255,255,0.8); padding: 10px 14px; border-radius: 10px;">
               최종 타자 속도: 0 타/분 · 총 소요 시간: 00:00
             </p>
+            <div id="sheetSubmitStatus" class="sheet-submit-status" role="status" aria-live="polite">
+              구글 시트 전송 대기 중입니다.
+            </div>
             <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="retrySheetBtn" onclick="submitTypingResultToSheet(true)" style="display: none;">
+                구글 시트 다시 전송
+              </button>
               <button type="button" class="btn btn-success" onclick="restartTypingGame()">
                 타자게임 다시 도전하기
               </button>
@@ -1639,10 +2187,9 @@
 
     const STEP_ORDER = ["intro", "theory", "quiz", "typing"];
 
-    // 상태 관리
     let currentStep = "intro";
-    let selectedOptions = {}; // { questionId: optionIndex }
-    let checkedQuestions = {}; // { questionId: boolean (true=정답, false=오답) }
+    let selectedOptions = {};
+    let checkedQuestions = {};
     let typingCurrentIndex = 0;
     let typingCompletedCount = 0;
     let typingFinishedAll = false;
@@ -1711,7 +2258,6 @@
       if (text) text.textContent = `학습 진행률: ${pct}% (${stepNum}/4 단계)`;
     }
 
-    // ② 핵심 이론 렌더링
     function renderConceptSelector() {
       const selector = document.getElementById("conceptSelector");
       selector.innerHTML = CONCEPTS.map(
@@ -1774,7 +2320,6 @@
       }).join("");
     }
 
-    // ③ 퀴즈 렌더링 및 채점
     function renderQuizQuestions() {
       const container = document.getElementById("quizQuestionsContainer");
       container.innerHTML = QUIZZES.map((q) => {
@@ -1952,12 +2497,11 @@
       updateTypingLockState();
     }
 
-    // ④ 타자게임 잠금 및 진행 (실시간 타자 속도 측정 포함)
-    let typingStartTime = null;       // 첫 입력 시작 시각(ms)
-    let currentWordStartTime = null;  // 현재 단어 입력 시작 시각(ms)
-    let totalCorrectChars = 0;        // 완료된 단어들의 총 글자 수
-    let lastWordDurationSec = null;   // 직전 단어 완료 소요 시간(초)
-    let typingSpeedTimer = null;      // 0.2초 단위 화면 갱신 타이머
+    let typingStartTime = null;
+    let currentWordStartTime = null;
+    let totalCorrectChars = 0;
+    let lastWordDurationSec = null;
+    let typingSpeedTimer = null;
 
     function startTypingSpeedLoop() {
       stopTypingSpeedLoop();
@@ -2175,6 +2719,7 @@
         if (typingCompletedCount >= TYPING_WORDS.length) {
           typingFinishedAll = true;
           renderTypingStage();
+          submitTypingResultToSheet(false);
         } else {
           typingCurrentIndex += 1;
           renderTypingStage();
@@ -2212,6 +2757,83 @@
       if (inputEl) {
         inputEl.value = "";
         inputEl.focus();
+      }
+      hasSubmittedResult = false;
+      setSheetSubmitStatus("구글 시트 전송 대기 중입니다.", "", false);
+    }
+
+    const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxrBk2P4IWaGj1VBCNM8-hQq42hERsXX3dAlM8mB71QQ9yOpswV68PxFgC2GD2vSsOyPA/exec";
+    let hasSubmittedResult = false;
+    let finalElapsedSecSaved = 0;
+    let finalCpmSaved = 0;
+    let finalAvgSecPerWordSaved = 0;
+
+    function setSheetSubmitStatus(message, stateClass, showRetryBtn) {
+      const statusEl = document.getElementById("sheetSubmitStatus");
+      const retryBtn = document.getElementById("retrySheetBtn");
+      if (statusEl) {
+        statusEl.textContent = message;
+        statusEl.className = stateClass ? `sheet-submit-status ${stateClass}` : "sheet-submit-status";
+      }
+      if (retryBtn) {
+        retryBtn.style.display = showRetryBtn ? "inline-flex" : "none";
+      }
+    }
+
+    async function submitTypingResultToSheet(forceRetry) {
+      if (hasSubmittedResult && !forceRetry) return;
+
+      const studentId = (document.getElementById("studentIdInput")?.value || "").trim();
+      const studentName = (document.getElementById("studentNameInput")?.value || "").trim();
+
+      if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.includes("여기에_복사한_웹_앱_URL")) {
+        setSheetSubmitStatus(
+          "안내: 아직 index.html에 구글 시트 웹 앱 URL이 설정되지 않았습니다. (화면에 기록은 정상 표시됨)",
+          "warn",
+          false
+        );
+        return;
+      }
+
+      if (!forceRetry) {
+        const now = Date.now();
+        finalElapsedSecSaved = typingStartTime ? (now - typingStartTime) / 1000 : 0;
+        finalCpmSaved = computeCurrentCpm(now);
+        finalAvgSecPerWordSaved =
+          typingCompletedCount > 0 ? Number((finalElapsedSecSaved / typingCompletedCount).toFixed(1)) : 0;
+      }
+
+      const payload = {
+        studentId: studentId || "(미입력)",
+        studentName: studentName || "(미입력)",
+        quizScore: `${getCorrectCount()}/${QUIZZES.length}`,
+        cpm: finalCpmSaved,
+        avgSecPerWord: finalAvgSecPerWordSaved,
+        elapsedTime: formatElapsedTime(finalElapsedSecSaved)
+      };
+
+      setSheetSubmitStatus("구글 시트로 결과를 전송하는 중입니다...", "", false);
+
+      try {
+        await fetch(SHEET_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        hasSubmittedResult = true;
+        setSheetSubmitStatus(
+          `구글 시트에 결과가 전송되었습니다! (학번: ${payload.studentId} / 이름: ${payload.studentName} / 속도: ${payload.cpm} 타/분)`,
+          "ok",
+          false
+        );
+      } catch (err) {
+        hasSubmittedResult = false;
+        setSheetSubmitStatus(
+          "구글 시트 전송 중 문제가 발생했습니다. 네트워크 상태를 확인한 뒤 [구글 시트 다시 전송]을 눌러 주세요.",
+          "err",
+          true
+        );
       }
     }
 
