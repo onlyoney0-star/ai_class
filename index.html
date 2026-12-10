@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은영쌤의 정보나라 | 인공지능과 문제해결 - 기계학습(Machine Learning)</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3ff;
+      --bg-accent-soft: #e6fcf5;
+      --primary: #3b5bdb;
+      --primary-dark: #2b45b8;
+      --secondary: #0ca678;
+      --secondary-dark: #098560;
+      --accent: #7048e8;
+      --warning: #e67700;
+      --warning-bg: #fff9db;
+      --danger: #c92a2a;
+      --danger-bg: #fff5f5;
+      --success: #087f5b;
+      --success-bg: #ebfbee;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #dbe4f0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 10px 28px rgba(59, 91, 219, 0.10);
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #eef3ff 0%, #f4f7fb 280px, #f8fafc 100%);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    /* 상단 헤더 및 진행 바 */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(59, 91, 219, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 46px;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(59, 91, 219, 0.25);
+    }
+
+    .nav-btn.locked {
+      background: #f1f5f9;
+      color: #64748b;
+      border-style: dashed;
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 히어로 배너 */
+    .hero-card {
+      background: linear-gradient(135deg, #2b45b8 0%, #4c36c7 55%, #0ca678 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.28;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 780px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 공통 버튼 스타일 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 48px;
+      text-decoration: none;
+    }
+
+    .btn:focus-visible,
+    .nav-btn:focus-visible,
+    .option-btn:focus-visible,
+    .typing-input:focus-visible {
+      outline: 3px solid #f59f00;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-light:hover:not(:disabled) {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--secondary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 카드 및 그리드 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-heading p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* 관계 다이어그램(AI vs 기계학습) */
+    .venn-box {
+      background: #f8faff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .venn-outer {
+      border: 3px solid var(--primary);
+      background: rgba(59, 91, 219, 0.06);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .venn-outer-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .venn-inner {
+      border: 3px dashed var(--secondary);
+      background: rgba(12, 166, 120, 0.10);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .venn-inner-label {
+      font-weight: 800;
+      color: var(--secondary-dark);
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .example-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .case-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .case-card:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .case-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .case-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* 핵심 이론 8개념 카드 */
+    .concept-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .concept-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 42px;
+    }
+
+    .concept-pill:hover {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .concept-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .concept-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .concept-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .concept-num-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .concept-header h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .definition-box {
+      background: #f0f4ff;
+      border-left: 5px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .diagram-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .flow-node {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .flow-arrow {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+
+    .summary-box {
+      background: var(--bg-accent-soft);
+      border: 1px solid #96f2d7;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    .summary-box strong {
+      color: var(--success);
+    }
+
+    /* 퀴즈 스타일 */
+    .quiz-scoreboard {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-soft);
+      border: 1.5px solid #c5d5ff;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .score-big {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .unlock-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .unlock-status-badge.locked {
+      background: var(--warning-bg);
+      color: #8a4b00;
+      border: 1px solid #ffd43b;
+    }
+
+    .unlock-status-badge.unlocked {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #69db7c;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .question-card.state-correct {
+      border-color: var(--secondary);
+      background: #fcfffd;
+    }
+
+    .question-card.state-wrong {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .q-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .tag-pending {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .tag-correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #8ce99a;
+    }
+
+    .tag-wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #ffa8a8;
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 48px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #e7f0ff;
+      font-weight: 700;
+    }
+
+    .option-btn.is-correct-answer {
+      border-color: var(--secondary);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .option-btn.is-wrong-choice {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      border: 1.5px solid #69db7c;
+      color: #14432e;
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      border: 1.5px solid #ff8787;
+      color: #5c1414;
+    }
+
+    .feedback-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .related-theory {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(30, 41, 59, 0.22);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* 타자게임 스타일 */
+    .lock-banner {
+      background: var(--warning-bg);
+      border: 2px solid #fcc419;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .lock-banner h3 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #7c3f00;
+    }
+
+    .lock-banner p {
+      margin: 0 0 18px;
+      color: #5c3c00;
+      font-size: 1rem;
+    }
+
+    .typing-stage {
+      background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+      border: 2px solid #c5d5ff;
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .typing-progress-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .typing-meter {
+      max-width: 520px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      margin: 0 auto 22px;
+      overflow: hidden;
+    }
+
+    .typing-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    .target-word-card {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      padding: 24px 18px;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .target-word-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .target-word-display {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .target-word-hint {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .typing-form {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: 520px;
+      margin: 0 auto 14px;
+    }
+
+    .typing-input {
+      flex: 1 1 260px;
+      padding: 13px 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      min-height: 50px;
+      color: var(--text-main);
+    }
+
+    .typing-input:focus {
+      border-color: var(--primary);
+    }
+
+    .typing-msg {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.96rem;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .typing-msg.info {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+    }
+
+    .typing-msg.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #69db7c;
+    }
+
+    .typing-msg.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #ffa8a8;
+    }
+
+    .word-chips-track {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 740px;
+      margin: 18px auto 0;
+    }
+
+    .word-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #64748b;
+    }
+
+    .word-chip.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #69db7c;
+    }
+
+    .word-chip.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .complete-celebration {
+      background: linear-gradient(135deg, #ebfbee 0%, #e7f5ff 100%);
+      border: 2px solid var(--secondary);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .complete-celebration h3 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--success);
+    }
+
+    .step-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+
+    /* 타자게임 속도 지표 스타일 */
+    .typing-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .typing-stat-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+    }
+
+    .typing-stat-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .typing-stat-value {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .typing-stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .typing-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 반응형 디자인 */
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .step-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-2,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 24px 18px;
+      }
+      .card,
+      .concept-card,
+      .question-card,
+      .typing-stage {
+        padding: 18px 14px;
+      }
+      .nav-btn {
+        font-size: 0.86rem;
+        padding: 8px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header" role="banner">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-area">
+          <div class="brand-badge" aria-hidden="true">AI</div>
+          <div>
+            <p class="brand-title">은영쌤의 정보나라 · 기계학습(Machine Learning)</p>
+            <p class="brand-sub">교과: 인공지능과 문제해결</p>
+          </div>
+        </div>
+        <div class="progress-summary" id="overallProgressText">
+          학습 진행률: 25% (1/4 단계)
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap" aria-hidden="true">
+        <div class="progress-bar-fill" id="overallProgressBar"></div>
+      </div>
+
+      <nav class="step-nav" aria-label="학습 단계 메뉴">
+        <button type="button" class="nav-btn active" data-step="intro" onclick="goToStep('intro')">
+          ① 도입
+        </button>
+        <button type="button" class="nav-btn" data-step="theory" onclick="goToStep('theory')">
+          ② 핵심 이론(8)
+        </button>
+        <button type="button" class="nav-btn" data-step="quiz" onclick="goToStep('quiz')">
+          ③ 확인 퀴즈(8)
+        </button>
+        <button type="button" class="nav-btn locked" id="navTypingBtn" data-step="typing" onclick="handleTypingNavClick()">
+          <span id="navTypingIcon">[잠금]</span> ④ 타자게임(10)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <!-- ① 도입 섹션 -->
+    <section id="sec-intro" class="section-panel active" aria-labelledby="introTitle">
+      <div class="hero-card">
+        <span class="hero-tag">은영쌤의 정보나라 · 인공지능과 문제해결</span>
+        <h1 id="introTitle">스스로 규칙을 찾아 배우는 컴퓨터,<br />기계학습(Machine Learning) 탐험</h1>
+        <p>
+          사람이 모든 규칙을 일일이 코드로 적지 않아도, 컴퓨터가 많은 자료(데이터)를 보고 스스로 패턴을 찾아내어 문제를 해결하는 방법이 바로 <strong>기계학습</strong>입니다. 오늘 수업에서는 기본 개념과 8가지 핵심 용어를 배우고, 퀴즈를 모두 맞힌 뒤 <strong>핵심 용어 타자게임</strong>에 도전해 봅시다!
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-light" onclick="goToStep('theory')">
+            ② 핵심 이론 학습 시작하기 →
+          </button>
+          <button type="button" class="btn btn-outline" onclick="goToStep('quiz')">
+            ③ 바로 확인 퀴즈 풀기
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. 인공지능(AI)이란 무엇인가?</h2>
+          <p>
+            <strong>인공지능(Artificial Intelligence)</strong>은 사람의 지능처럼 생각하고, 이해하고, 판단하며, 문제를 해결할 수 있도록 만든 컴퓨터 시스템이나 기술을 말합니다.
+          </p>
+          <p>
+            예를 들어 음성 비서에게 날씨를 묻거나, 바둑·체스 게임에서 수를 두고, 길 안내 앱이 최적의 경로를 찾아주는 일 모두 인공지능의 영역에 속합니다.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>2. 기계학습(ML)이란 무엇인가?</h2>
+          <p>
+            <strong>기계학습(Machine Learning)</strong>은 인공지능을 구현하는 대표적인 방법 중 하나입니다. 사람이 "이럴 때는 이렇게 해"라고 규칙을 하나하나 적는 대신, <strong>데이터를 많이 보여 주어 컴퓨터가 스스로 규칙(패턴)을 학습</strong>하게 합니다.
+          </p>
+          <p>
+            마치 어린아이가 고양이 사진을 수십 장 보면서 귀 모양과 수염 같은 특징을 익혀 새 사진에서도 고양이를 알아맞히는 것과 비슷합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. 인공지능과 기계학습의 관계</h2>
+        <p>
+          인공지능이 <strong>큰 목표(사람처럼 똑똑하게 일하는 시스템)</strong>라면, 기계학습은 그 목표를 이루기 위한 <strong>핵심 학습 방법</strong>입니다. 모든 인공지능이 기계학습만 쓰는 것은 아니지만, 오늘날 똑똑한 인공지능 대부분은 기계학습을 바탕으로 발전하고 있습니다.
+        </p>
+
+        <div class="venn-box" role="region" aria-label="인공지능과 기계학습의 포함 관계 도식">
+          <div class="venn-outer">
+            <div class="venn-outer-label">
+              [큰 범위] 인공지능(AI): 지능적인 행동·판단·문제 해결 기술 전반
+            </div>
+            <div class="venn-inner">
+              <div class="venn-inner-label">
+                [핵심 방법] 기계학습(ML): 데이터에서 패턴을 스스로 학습하는 기술
+              </div>
+              <div class="example-chip-list">
+                <span class="chip">사진 속 동물 분류</span>
+                <span class="chip">스팸 메일 자동 거르기</span>
+                <span class="chip">음악·영상 추천</span>
+                <span class="chip">손글씨 숫자 인식</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2>4. 우리 생활 속 기계학습 사례</h2>
+            <p>우리가 매일 사용하는 서비스 속에도 기계학습이 숨어 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="case-card">
+            <div class="case-icon">추천</div>
+            <h3>영상·음악 추천</h3>
+            <p>내가 끝까지 시청한 영상이나 자주 듣는 노래의 패턴을 분석해 취향에 맞는 콘텐츠를 추천합니다.</p>
+          </div>
+          <div class="case-card">
+            <div class="case-icon">사진</div>
+            <h3>얼굴·사물 인식</h3>
+            <p>스마트폰 사진첩에서 친구 얼굴이나 강아지, 음식 사진을 자동으로 묶어 찾아줍니다.</p>
+          </div>
+          <div class="case-card">
+            <div class="case-icon">필터</div>
+            <h3>스팸 문자 차단</h3>
+            <p>광고성 단어와 발신 패턴을 학습해 위험하거나 불필요한 스팸 메시지를 걸러냅니다.</p>
+          </div>
+          <div class="case-card">
+            <div class="case-icon">번역</div>
+            <h3>자동 번역·음성 인식</h3>
+            <p>수많은 문장 데이터를 학습해 자연스러운 외국어 번역과 말소리 인식을 돕습니다.</p>
+          </div>
+        </div>
+
+        <div class="step-footer-nav">
+          <span style="color: var(--text-muted); font-size: 0.95rem;">도입을 마쳤다면 8가지 핵심 개념을 차례대로 살펴보세요.</span>
+          <button type="button" class="btn btn-primary" onclick="goToStep('theory')">
+            다음: ② 핵심 이론 학습 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 핵심 이론 학습 섹션 -->
+    <section id="sec-theory" class="section-panel" aria-labelledby="theoryTitle">
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2 id="theoryTitle">② 핵심 이론 학습 (8가지 필수 개념)</h2>
+            <p>기계학습을 이해하기 위한 8가지 핵심 개념을 차례대로 확인해 보세요. 아래 버튼을 눌러 원하는 개념으로 바로 이동할 수도 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="concept-selector" id="conceptSelector" role="navigation" aria-label="핵심 이론 빠른 이동"></div>
+      </div>
+
+      <div id="conceptsContainer"></div>
+
+      <div class="card">
+        <div class="step-footer-nav" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <button type="button" class="btn btn-outline" onclick="goToStep('intro')">
+            ← 이전: ① 도입
+          </button>
+          <button type="button" class="btn btn-success" onclick="goToStep('quiz')">
+            다음: ③ 학습 확인 퀴즈(8문제) 풀기 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 학습 확인 퀴즈 섹션 -->
+    <section id="sec-quiz" class="section-panel" aria-labelledby="quizTitle">
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2 id="quizTitle">③ 학습 확인 퀴즈 (객관식 8문제)</h2>
+            <p>각 문제에서 보기를 고른 뒤 <strong>정답 확인</strong> 버튼을 누르세요. <strong>8문제를 모두 맞혀야</strong> 마지막 단계인 <strong>④ 핵심 용어 타자게임</strong>이 열립니다!</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="resetQuiz()">
+            퀴즈 처음부터 다시 풀기
+          </button>
+        </div>
+
+        <div class="quiz-scoreboard" aria-live="polite">
+          <div>
+            <div class="score-big" id="quizScoreText">현재 정답: 0 / 8 문제 (0점)</div>
+            <div style="font-size: 0.9rem; color: var(--text-muted);" id="quizCheckedText">
+              채점 완료: 0 / 8 문제
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="unlock-status-badge locked" id="quizUnlockBadge">
+              [잠금] 타자게임 입장 조건: 8문제 모두 정답 필요
+            </span>
+            <button type="button" class="btn btn-success" id="quizToTypingBtn" onclick="handleTypingNavClick()" disabled>
+              ④ 타자게임 입장하기 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizQuestionsContainer"></div>
+
+      <div class="card">
+        <div class="step-footer-nav" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <button type="button" class="btn btn-outline" onclick="goToStep('theory')">
+            ← 이전: ② 핵심 이론
+          </button>
+          <button type="button" class="btn btn-primary" id="bottomTypingBtn" onclick="handleTypingNavClick()">
+            ④ 핵심 용어 타자게임으로 이동 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 최종 미션: 핵심 용어 타자게임 섹션 -->
+    <section id="sec-typing" class="section-panel" aria-labelledby="typingTitle">
+      <div class="card">
+        <div class="section-heading">
+          <div>
+            <h2 id="typingTitle">④ 최종 미션: 핵심 용어 타자게임</h2>
+            <p>퀴즈 8문제를 모두 맞힌 학생만 도전할 수 있는 최종 미션입니다. 화면에 나오는 핵심 용어 10개를 정확하게 입력해 보세요!</p>
+          </div>
+        </div>
+
+        <div id="typingLockView" class="lock-banner" style="display: none;">
+          <h3>[입장 제한] 타자게임이 아직 잠겨 있습니다!</h3>
+          <p id="typingLockReason">
+            앞의 <strong>학습 확인 퀴즈 8문제</strong>를 모두 맞혀야 타자게임에 입장할 수 있습니다.<br />
+            현재 <strong>0 / 8</strong> 문제를 맞혔습니다. 한 문제라도 틀리면 잠금이 유지되니, 퀴즈로 돌아가 모든 문제를 정답으로 맞춰 주세요!
+          </p>
+          <button type="button" class="btn btn-primary" onclick="goToStep('quiz')">
+            ③ 학습 확인 퀴즈로 이동하기 →
+          </button>
+        </div>
+
+        <div id="typingGameView" class="typing-stage" style="display: none;">
+          <div class="typing-progress-text" id="typingProgressText">
+            진행률: 0 / 10 단어 완료 (0%)
+          </div>
+          <div class="typing-meter" aria-hidden="true">
+            <div class="typing-meter-fill" id="typingMeterFill"></div>
+          </div>
+
+          <div class="typing-stats-grid" aria-label="타자 속도 현황">
+            <div class="typing-stat-card">
+              <div class="typing-stat-label">현재 타자 속도(CPM)</div>
+              <div class="typing-stat-value" id="typingCpmValue">0 타/분</div>
+              <div class="typing-stat-sub">분당 입력 글자 수</div>
+            </div>
+            <div class="typing-stat-card">
+              <div class="typing-stat-label">단어당 평균 속도</div>
+              <div class="typing-stat-value" id="typingWordPaceValue">0.0 초/단어</div>
+              <div class="typing-stat-sub" id="typingLastWordSpeed">직전 단어: -</div>
+            </div>
+            <div class="typing-stat-card">
+              <div class="typing-stat-label">경과 시간</div>
+              <div class="typing-stat-value" id="typingElapsedValue">00:00</div>
+              <div class="typing-stat-sub" id="typingCorrectCharsValue">정답 입력: 0자</div>
+            </div>
+          </div>
+
+          <div id="typingActiveArea">
+            <div class="target-word-card">
+              <div class="target-word-label" id="typingWordIndexLabel">1번째 핵심 용어</div>
+              <div class="target-word-display" id="targetWordDisplay">기계학습</div>
+              <div class="target-word-hint" id="targetWordHint">힌트: 데이터에서 규칙을 찾아 스스로 배우는 기술</div>
+            </div>
+
+            <form class="typing-form" onsubmit="checkTypingWord(event)">
+              <label for="typingInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">
+                제시된 단어 입력
+              </label>
+              <input
+                type="text"
+                id="typingInput"
+                class="typing-input"
+                placeholder="위에 제시된 용어를 정확히 입력하세요"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+              <button type="submit" class="btn btn-primary">확인 (Enter)</button>
+            </form>
+
+            <div class="typing-msg info" id="typingMessage" role="status" aria-live="polite">
+              제시된 단어를 보고 정확하게 입력한 뒤 Enter 키 또는 확인 버튼을 누르세요.
+            </div>
+          </div>
+
+          <div id="typingCompleteArea" class="complete-celebration" style="display: none;">
+            <h3>축하합니다! 핵심 용어 10개를 모두 완료했습니다!</h3>
+            <p style="margin: 0 0 14px; color: #1e293b;">
+              퀴즈 8문제를 모두 맞힌 데 이어 기계학습 핵심 용어 10개 타자 미션까지 멋지게 완수했습니다. 오늘 배운 개념들을 친구들에게도 설명해 보세요!
+            </p>
+            <p id="typingFinalSummary" style="margin: 0 0 18px; font-weight: 800; color: var(--primary-dark); background: rgba(255,255,255,0.8); padding: 10px 14px; border-radius: 10px;">
+              최종 타자 속도: 0 타/분 · 총 소요 시간: 00:00
+            </p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn btn-success" onclick="restartTypingGame()">
+                타자게임 다시 도전하기
+              </button>
+              <button type="button" class="btn btn-outline" onclick="goToStep('theory')">
+                핵심 이론 복습하기
+              </button>
+            </div>
+          </div>
+
+          <div class="word-chips-track" id="wordChipsTrack" aria-label="타자게임 단어 10개 진행 현황"></div>
+        </div>
+
+        <div class="step-footer-nav">
+          <button type="button" class="btn btn-outline" onclick="goToStep('quiz')">
+            ← 이전: ③ 학습 확인 퀴즈
+          </button>
+          <button type="button" class="btn btn-outline" onclick="goToStep('intro')">
+            처음: ① 도입으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CONCEPTS = [
+      {
+        id: 1,
+        name: "데이터(Data)",
+        definition: "컴퓨터가 관찰, 측정, 기록을 통해 수집한 숫자, 글자, 이미지, 소리 등의 원재료 정보입니다.",
+        explanation: "요리를 할 때 신선한 재료가 필요하듯, 기계학습에서도 컴퓨터가 배울 수 있는 출발점이 바로 데이터입니다. 사진 한 장, 기온 기록, 음악 재생 횟수, 학생들의 시험 점수 등이 모두 데이터가 될 수 있습니다.",
+        example: "학교 급식 만족도 조사 결과표, 날씨 앱의 시간대별 기온 기록, 스마트폰으로 찍은 반려동물 사진.",
+        diagramTitle: "데이터 수집 흐름",
+        diagram: [
+          { label: "현실의 관찰·기록", sub: "온도·사진·글자" },
+          { label: "디지털 형태로 저장", sub: "표·파일·값" },
+          { label: "데이터(Data) 완성", sub: "학습의 기초 재료" }
+        ],
+        summary: "데이터는 기계학습이 배우는 '재료'이며, 정확하고 깨끗한 데이터가 많을수록 학습에 유리합니다."
+      },
+      {
+        id: 2,
+        name: "패턴(Pattern)",
+        definition: "데이터 속에서 반복적으로 나타나는 규칙이나 경향성, 공통된 특징의 묶음입니다.",
+        explanation: "사람이 매일 등굣길 신호등 주기를 보며 '초록불이 짧게 바뀌는 시간대'를 눈치채는 것처럼, 컴퓨터도 수많은 데이터 속에서 반복되는 규칙을 찾아냅니다. 패턴을 찾아야 다음 상황을 예측할 수 있습니다.",
+        example: "비 오기 직전에 습도가 높아지고 구름이 짙어지는 날씨 패턴, 시험 전날 밤에 검색량이 늘어나는 패턴.",
+        diagramTitle: "데이터 속 규칙 찾기",
+        diagram: [
+          { label: "여러 번의 사례", sub: "반복되는 기록들" },
+          { label: "공통 규칙 발견", sub: "패턴(Pattern)" },
+          { label: "미래 상황 예측", sub: "다음 결과 추론" }
+        ],
+        summary: "패턴은 데이터 안에 숨어 있는 '반복되는 규칙'으로, 예측과 판단의 근거가 됩니다."
+      },
+      {
+        id: 3,
+        name: "특징(Feature)",
+        definition: "대상을 구분하거나 예측하는 데 도움이 되는 핵심 속성이나 단서(변수)입니다.",
+        explanation: "사과와 바나나를 구별할 때 '색깔', '모양', '길이' 같은 단서를 보는 것처럼, 기계학습에서도 판단에 쓸 만한 정보를 고르는데 이 단서들을 특징(Feature)이라고 합니다.",
+        example: "스팸 메일 판별에서 '광고·무료·클릭' 같은 단어 포함 여부나 발신 주소; 과일 분류에서 '색상·무게·당도'.",
+        diagramTitle: "대상을 설명하는 단서 추출",
+        diagram: [
+          { label: "원본 대상(예: 과일)", sub: "사과 / 바나나" },
+          { label: "특징(Feature) 추출", sub: "색깔·모양·길이" },
+          { label: "판단 재료로 활용", sub: "분류·예측 입력" }
+        ],
+        summary: "특징은 문제를 해결하기 위해 뽑아낸 '핵심 단서'이며, 좋은 특징을 고르는 것이 중요합니다."
+      },
+      {
+        id: 4,
+        name: "학습 데이터(Training Data)",
+        definition: "기계학습 모델이 규칙과 패턴을 익히기 위해 훈련 과정에서 직접 사용하는 데이터 묶음입니다.",
+        explanation: "수학 시험을 보기 전에 연습문제집을 풀며 풀이법을 익히듯, 모델이 실력을 쌓기 위해 공부하는 교재 역할을 하는 데이터가 학습 데이터입니다. 학습 데이터에 편향이 있으면 모델도 편향된 답을 낼 수 있습니다.",
+        example: "고양이와 강아지 구별 인공지능을 만들기 위해 미리 모아 둔 고양이 사진 5,000장과 강아지 사진 5,000장.",
+        diagramTitle: "모델 훈련 과정",
+        diagram: [
+          { label: "학습 데이터", sub: "훈련용 문제·사례" },
+          { label: "기계학습 알고리즘", sub: "규칙 탐색 훈련" },
+          { label: "학습된 모델", sub: "판단 능력 획득" }
+        ],
+        summary: "학습 데이터는 모델이 공부할 때 쓰는 '연습용 자료'로, 다양하고 균형 잡힌 것이 좋습니다."
+      },
+      {
+        id: 5,
+        name: "모델(Model)",
+        definition: "학습 데이터를 바탕으로 패턴을 학습한 뒤, 새로운 입력이 들어왔을 때 답을 예측하거나 판단하는 결과물(프로그램·수학적 구조)입니다.",
+        explanation: "연습문제를 열심히 푼 뒤 실전 시험장에 들어간 '실력을 갖춘 학생'을 모델에 비유할 수 있습니다. 모델은 처음 보는 새 데이터가 들어와도 배운 규칙을 적용해 결과를 만들어 냅니다.",
+        example: "새로 찍은 식물 사진을 넣으면 '민들레(94%)'라고 알려 주는 식물 인식 모델, 내일 기온을 예측하는 모델.",
+        diagramTitle: "모델의 예측 작동",
+        diagram: [
+          { label: "새로운 입력 데이터", sub: "처음 보는 사진·값" },
+          { label: "학습된 모델(Model)", sub: "익힌 규칙 적용" },
+          { label: "예측·분류 결과", sub: "정답 또는 확률 출력" }
+        ],
+        summary: "모델은 학습을 마친 '판단·예측 엔진'으로, 새로운 데이터에 대한 결과를 출력합니다."
+      },
+      {
+        id: 6,
+        name: "지도학습(Supervised Learning)",
+        definition: "문제(입력)와 함께 '정답(레이블)'이 표시된 학습 데이터를 주고, 입력과 정답 사이의 관계를 배우는 학습 방법입니다.",
+        explanation: "선생님(Supervisor)이 문제지와 함께 모범 답안지를 주면서 공부시키는 방식과 같습니다. '이 사진은 고양이(정답)', '이 메일은 스팸(정답)'처럼 정답이 있는 데이터로 학습합니다.",
+        example: "손글씨 숫자 이미지(0~9)와 실제 숫자 정답을 함께 학습시켜 새 손글씨를 읽는 것, 집 크기·위치로 집값 예측하기.",
+        diagramTitle: "정답이 있는 지도학습",
+        diagram: [
+          { label: "입력 + 정답 쌍", sub: "예: 사진 + '강아지'" },
+          { label: "오답 줄이며 학습", sub: "정답과 비교·수정" },
+          { label: "새 데이터 정답 예측", sub: "분류·회귀 수행" }
+        ],
+        summary: "지도학습은 '정답표가 있는 공부'로, 분류(어떤 종류인가)와 예측(얼마나 될까)에 널리 쓰입니다."
+      },
+      {
+        id: 7,
+        name: "비지도학습(Unsupervised Learning)",
+        definition: "정답(레이블)이 없는 데이터만 주고, 데이터 스스로 비슷한 것끼리 묶거나 숨겨진 구조를 찾게 하는 학습 방법입니다.",
+        explanation: "정답지 없이 블록 100개를 책상 위에 쏟아 놓고 '비슷한 것끼리 알아서 무리 지어 봐'라고 하는 것과 같습니다. 사람이 미처 생각하지 못한 묶음이나 패턴을 발견할 수 있습니다.",
+        example: "쇼핑몰 고객들의 구매 성향을 정답 없이 분석해 비슷한 소비 성향 그룹끼리 나누기, 비슷한 뉴스 기사끼리 자동 분류.",
+        diagramTitle: "정답 없이 묶는 비지도학습",
+        diagram: [
+          { label: "정답 없는 데이터", sub: "라벨 없는 자료들" },
+          { label: "비슷함·거리 계산", sub: "스스로 구조 파악" },
+          { label: "군집(그룹) 형성", sub: "유사 그룹 묶기" }
+        ],
+        summary: "비지도학습은 '정답 없이 스스로 묶고 패턴을 찾는 공부'로, 군집화 등에 활용됩니다."
+      },
+      {
+        id: 8,
+        name: "강화학습(Reinforcement Learning)",
+        definition: "에이전트(행동 주체)가 환경 속에서 직접 행동해 보고, 그 결과로 받는 보상(상)과 벌점(패널티)을 통해 더 좋은 행동을 스스로 익히는 학습 방법입니다.",
+        explanation: "게임을 처음 해 보면서 점수가 오르는 행동은 더 많이 하고, 게임 오버가 되는 행동은 피하면서 최고 점수 공략법을 깨우치는 과정과 같습니다.",
+        example: "자율주행 시뮬레이션에서 차선을 잘 지키면 점수를 얻고 이탈하면 감점되며 운전법을 익히는 것, 로봇 걷기 연습.",
+        diagramTitle: "시행착오와 보상으로 배우는 강화학습",
+        diagram: [
+          { label: "행동(Action) 선택", sub: "환경에서 움직임" },
+          { label: "보상(Reward) 피드백", sub: "좋은 결과 = 보상↑" },
+          { label: "최적 행동 전략 학습", sub: "누적 보상 극대화" }
+        ],
+        summary: "강화학습은 '시행착오와 보상으로 배우는 공부'로, 게임·로봇 제어·자율주행 등에 쓰입니다."
+      }
+    ];
+
+    const QUIZZES = [
+      {
+        id: 1,
+        question: "기계학습(Machine Learning)의 가장 큰 특징으로 알맞은 것은 무엇일까요?",
+        options: [
+          "사람이 모든 경우의 규칙을 일일이 코드로만 적어야 작동한다.",
+          "데이터를 바탕으로 컴퓨터가 스스로 규칙(패턴)을 찾아 학습한다.",
+          "인터넷에 항상 연결되어야만 한 줄의 코드도 실행할 수 있다.",
+          "인공지능과는 전혀 관련이 없는 단순 계산기 기능이다."
+        ],
+        answerIndex: 1,
+        correctExplanation: "정답입니다! 기계학습은 사람이 모든 규칙을 직접 입력하지 않고, 데이터를 통해 스스로 패턴을 학습하는 인공지능의 핵심 방법입니다.",
+        wrongExplanationPrefix: "규칙을 사람이 일일이 적어 주는 전통적 프로그래밍과 달리, 기계학습은 데이터에서 규칙을 스스로 찾아냅니다.",
+        relatedTheory: "관련 이론: ① 도입(기계학습의 개념) 및 ② 핵심 이론 - 패턴(Pattern)"
+      },
+      {
+        id: 2,
+        question: "다음 중 '데이터(Data)'에 대한 설명으로 가장 적절한 것은 무엇일까요?",
+        options: [
+          "학습을 모두 끝낸 뒤 새 문제를 푸는 최종 프로그램만 뜻한다.",
+          "보상과 벌점만으로 로봇을 움직이는 규칙을 말한다.",
+          "관찰이나 측정을 통해 수집한 숫자, 글자, 이미지, 소리 등의 기초 정보이다.",
+          "오류가 생겼을 때 컴퓨터 화면에 뜨는 경고 창을 뜻한다."
+        ],
+        answerIndex: 2,
+        correctExplanation: "정답입니다! 데이터는 관찰·측정·기록으로 모은 기초 정보로, 기계학습이 배우는 출발점이 됩니다.",
+        wrongExplanationPrefix: "학습이 끝난 결과물은 '모델'에 가까우며, 데이터는 관찰이나 기록으로 수집한 기초 정보(숫자·글자·이미지 등)를 뜻합니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 1. 데이터(Data)"
+      },
+      {
+        id: 3,
+        question: "데이터 속에서 반복적으로 나타나는 규칙이나 경향성을 무엇이라고 할까요?",
+        options: [
+          "패턴(Pattern)",
+          "전원 버튼",
+          "하드웨어 케이블",
+          "화면 해상도"
+        ],
+        answerIndex: 0,
+        correctExplanation: "정답입니다! 데이터 속에 반복적으로 나타나는 규칙이나 경향성을 패턴(Pattern)이라고 합니다.",
+        wrongExplanationPrefix: "반복되는 규칙이나 경향성은 '패턴(Pattern)'입니다. 패턴을 찾아야 미래 상황을 예측할 수 있습니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 2. 패턴(Pattern)"
+      },
+      {
+        id: 4,
+        question: "과일을 분류할 때 '색깔, 모양, 무게, 당도'처럼 판단에 도움이 되는 단서나 속성을 무엇이라고 할까요?",
+        options: [
+          "특징(Feature)",
+          "바탕화면",
+          "키보드 단축키",
+          "배터리 잔량"
+        ],
+        answerIndex: 0,
+        correctExplanation: "정답입니다! 대상을 구분하거나 예측하는 데 쓰는 핵심 단서·속성을 특징(Feature)이라고 부릅니다.",
+        wrongExplanationPrefix: "판단이나 분류에 활용하는 핵심 속성·단서는 '특징(Feature)'입니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 3. 특징(Feature)"
+      },
+      {
+        id: 5,
+        question: "모델이 규칙을 익히기 위해 훈련 단계에서 사용하는 자료와, 학습을 마친 뒤 새로운 입력에 답을 내놓는 결과물을 순서대로 짝지은 것은?",
+        options: [
+          "모델 → 학습 데이터",
+          "학습 데이터 → 모델",
+          "특징 → 패턴",
+          "보상 → 데이터"
+        ],
+        answerIndex: 1,
+        correctExplanation: "정답입니다! 훈련에 쓰는 자료가 '학습 데이터(Training Data)'이고, 학습을 마쳐 예측·판단을 수행하는 결과물이 '모델(Model)'입니다.",
+        wrongExplanationPrefix: "먼저 '학습 데이터'로 훈련을 시킨 뒤, 그 결과로 만들어진 '모델'이 새로운 입력을 판단합니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 4. 학습 데이터(Training Data), 5. 모델(Model)"
+      },
+      {
+        id: 6,
+        question: "사진마다 '고양이', '강아지'처럼 정답(레이블)이 붙어 있는 자료로 학습시키는 방법은 무엇일까요?",
+        options: [
+          "지도학습(Supervised Learning)",
+          "비지도학습(Unsupervised Learning)",
+          "강화학습(Reinforcement Learning)",
+          "화면 밝기 조절"
+        ],
+        answerIndex: 0,
+        correctExplanation: "정답입니다! 입력과 함께 정답(레이블)이 주어진 데이터로 학습하는 방법이 지도학습(Supervised Learning)입니다.",
+        wrongExplanationPrefix: "정답이 주어진 데이터로 학습하는 것은 '지도학습'입니다. 정답 없이 묶는 것은 비지도학습, 보상과 벌점으로 배우는 것은 강화학습입니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 6. 지도학습(Supervised Learning)"
+      },
+      {
+        id: 7,
+        question: "정답(레이블)이 없는 데이터를 주고 비슷한 성향이나 특징끼리 스스로 그룹으로 묶게 하는 학습 방법은 무엇일까요?",
+        options: [
+          "지도학습(Supervised Learning)",
+          "비지도학습(Unsupervised Learning)",
+          "강화학습(Reinforcement Learning)",
+          "문서 인쇄"
+        ],
+        answerIndex: 1,
+        correctExplanation: "정답입니다! 정답 없이 데이터 스스로 비슷한 것끼리 묶거나 구조를 찾는 방법은 비지도학습(Unsupervised Learning)입니다.",
+        wrongExplanationPrefix: "정답(레이블)이 없는 상태에서 비슷한 특성끼리 묶는 학습은 '비지도학습'입니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 7. 비지도학습(Unsupervised Learning)"
+      },
+      {
+        id: 8,
+        question: "게임이나 로봇 제어에서 행동에 따른 보상과 벌점을 받으며 더 좋은 행동을 스스로 익히는 학습 방법은 무엇일까요?",
+        options: [
+          "강화학습(Reinforcement Learning)",
+          "지도학습(Supervised Learning)",
+          "비지도학습(Unsupervised Learning)",
+          "파일 압축"
+        ],
+        answerIndex: 0,
+        correctExplanation: "정답입니다! 환경 속에서 행동하며 보상과 벌점을 통해 최적의 행동을 학습하는 방법이 강화학습(Reinforcement Learning)입니다.",
+        wrongExplanationPrefix: "보상과 벌점(피드백)을 통해 행동을 개선해 나가는 학습 방식은 '강화학습'입니다.",
+        relatedTheory: "관련 이론: ② 핵심 이론 - 8. 강화학습(Reinforcement Learning)"
+      }
+    ];
+
+    const TYPING_WORDS = [
+      { word: "기계학습", hint: "데이터에서 패턴을 찾아 스스로 배우는 기술" },
+      { word: "인공지능", hint: "사람처럼 생각하고 판단·문제 해결을 수행하는 기술" },
+      { word: "데이터", hint: "관찰·측정·기록으로 수집한 숫자, 글자, 이미지 등의 정보" },
+      { word: "패턴", hint: "데이터 속에서 반복적으로 나타나는 규칙이나 경향" },
+      { word: "학습 데이터", hint: "모델을 훈련시키기 위해 사용하는 데이터 묶음" },
+      { word: "특징", hint: "구분이나 예측에 도움이 되는 핵심 속성·단서" },
+      { word: "모델", hint: "학습을 거쳐 새로운 입력을 예측·판단하는 결과물" },
+      { word: "지도학습", hint: "입력과 정답(레이블)이 함께 있는 데이터로 배우는 방법" },
+      { word: "비지도학습", hint: "정답 없이 비슷한 데이터끼리 스스로 묶는 학습 방법" },
+      { word: "강화학습", hint: "행동에 따른 보상과 벌점을 통해 최적의 행동을 익히는 학습" }
+    ];
+
+    const STEP_ORDER = ["intro", "theory", "quiz", "typing"];
+
+    // 상태 관리
+    let currentStep = "intro";
+    let selectedOptions = {}; // { questionId: optionIndex }
+    let checkedQuestions = {}; // { questionId: boolean (true=정답, false=오답) }
+    let typingCurrentIndex = 0;
+    let typingCompletedCount = 0;
+    let typingFinishedAll = false;
+
+    function initApp() {
+      renderConceptSelector();
+      renderAllConcepts();
+      renderQuizQuestions();
+      updateQuizScoreboard();
+      updateTypingLockState();
+      renderTypingStage();
+      updateOverallProgress();
+    }
+
+    function goToStep(stepId) {
+      if (stepId === "typing" && !isQuizAllCorrect()) {
+        currentStep = "typing";
+        showStepPanel("typing");
+        updateTypingLockState();
+        updateOverallProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      currentStep = stepId;
+      showStepPanel(stepId);
+      if (stepId === "typing") {
+        updateTypingLockState();
+        renderTypingStage();
+      }
+      updateOverallProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleTypingNavClick() {
+      if (!isQuizAllCorrect()) {
+        goToStep("typing");
+        const lockEl = document.getElementById("typingLockView");
+        if (lockEl) {
+          lockEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        return;
+      }
+      goToStep("typing");
+    }
+
+    function showStepPanel(stepId) {
+      STEP_ORDER.forEach((id) => {
+        const panel = document.getElementById(`sec-${id}`);
+        if (panel) {
+          panel.classList.toggle("active", id === stepId);
+        }
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.step === stepId);
+      });
+    }
+
+    function updateOverallProgress() {
+      const idx = STEP_ORDER.indexOf(currentStep);
+      const stepNum = idx >= 0 ? idx + 1 : 1;
+      const pct = stepNum * 25;
+      const bar = document.getElementById("overallProgressBar");
+      const text = document.getElementById("overallProgressText");
+      if (bar) bar.style.width = `${pct}%`;
+      if (text) text.textContent = `학습 진행률: ${pct}% (${stepNum}/4 단계)`;
+    }
+
+    // ② 핵심 이론 렌더링
+    function renderConceptSelector() {
+      const selector = document.getElementById("conceptSelector");
+      selector.innerHTML = CONCEPTS.map(
+        (c) =>
+          `<button type="button" class="concept-pill" onclick="scrollToConcept(${c.id})">${c.id}. ${escapeHtml(c.name)}</button>`
+      ).join("");
+    }
+
+    function scrollToConcept(id) {
+      const el = document.getElementById(`concept-card-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderAllConcepts() {
+      const container = document.getElementById("conceptsContainer");
+      container.innerHTML = CONCEPTS.map((c) => {
+        const diagramHtml = c.diagram
+          .map((node, i) => {
+            const arrow = i < c.diagram.length - 1 ? `<div class="flow-arrow" aria-hidden="true">→</div>` : "";
+            return `
+              <div class="flow-node">
+                <div>${escapeHtml(node.label)}</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);font-weight:500;margin-top:2px;">${escapeHtml(node.sub)}</div>
+              </div>
+              ${arrow}
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="concept-card" id="concept-card-${c.id}">
+            <div class="concept-header">
+              <div>
+                <span class="concept-num-badge">핵심 개념 ${c.id} / 8</span>
+                <h3>${escapeHtml(c.name)}</h3>
+              </div>
+            </div>
+
+            <div class="definition-box">
+              <strong>쉬운 정의:</strong> ${escapeHtml(c.definition)}
+            </div>
+
+            <p><strong>중학생 눈높이 설명:</strong> ${escapeHtml(c.explanation)}</p>
+            <p><strong>실생활 예시:</strong> ${escapeHtml(c.example)}</p>
+
+            <div class="diagram-box">
+              <div class="diagram-title">[이해 도식] ${escapeHtml(c.diagramTitle)}</div>
+              <div class="flow-row">
+                ${diagramHtml}
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <strong>핵심 내용 정리:</strong> ${escapeHtml(c.summary)}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ③ 퀴즈 렌더링 및 채점
+    function renderQuizQuestions() {
+      const container = document.getElementById("quizQuestionsContainer");
+      container.innerHTML = QUIZZES.map((q) => {
+        const chosen = selectedOptions[q.id];
+        const isChecked = Object.prototype.hasOwnProperty.call(checkedQuestions, q.id);
+        const isCorrect = isChecked && checkedQuestions[q.id] === true;
+        const isWrong = isChecked && checkedQuestions[q.id] === false;
+
+        let cardClass = "question-card";
+        let tagHtml = `<span class="q-status-tag tag-pending">미채점 · 답을 선택해 주세요</span>`;
+
+        if (isCorrect) {
+          cardClass += " state-correct";
+          tagHtml = `<span class="q-status-tag tag-correct">[정답] 맞았습니다!</span>`;
+        } else if (isWrong) {
+          cardClass += " state-wrong";
+          tagHtml = `<span class="q-status-tag tag-wrong">[오답] 다시 확인해 보세요</span>`;
+        }
+
+        const optionsHtml = q.options
+          .map((optText, idx) => {
+            const labels = ["①", "②", "③", "④"];
+            let optClass = "option-btn";
+            let markerText = "";
+
+            if (chosen === idx) {
+              optClass += " selected";
+            }
+
+            if (isChecked) {
+              if (idx === q.answerIndex) {
+                optClass += " is-correct-answer";
+                markerText = " [정답 보기]";
+              } else if (chosen === idx && idx !== q.answerIndex) {
+                optClass += " is-wrong-choice";
+                markerText = " [선택한 오답]";
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                class="${optClass}"
+                onclick="selectQuizOption(${q.id}, ${idx})"
+                aria-pressed="${chosen === idx}"
+              >
+                <span style="font-weight:800;">${labels[idx]}</span>
+                <span>${escapeHtml(optText)}<strong>${escapeHtml(markerText)}</strong></span>
+              </button>
+            `;
+          })
+          .join("");
+
+        let feedbackHtml = "";
+        if (isChecked) {
+          if (isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-box feedback-correct" role="region" aria-label="${q.id}번 문제 정답 해설">
+                <div class="feedback-title">[정답] 상세 해설</div>
+                <div>${escapeHtml(q.correctExplanation)}</div>
+                <div class="related-theory">${escapeHtml(q.relatedTheory)}</div>
+              </div>
+            `;
+          } else {
+            const correctOptionLabel = ["①", "②", "③", "④"][q.answerIndex];
+            const correctOptionText = q.options[q.answerIndex];
+            feedbackHtml = `
+              <div class="feedback-box feedback-wrong" role="region" aria-label="${q.id}번 문제 오답 해설">
+                <div class="feedback-title">[오답] 정답 안내 및 이유</div>
+                <div><strong>정답:</strong> ${correctOptionLabel} ${escapeHtml(correctOptionText)}</div>
+                <div style="margin-top:6px;"><strong>왜 틀렸을까요?</strong> ${escapeHtml(q.wrongExplanationPrefix)}</div>
+                <div class="related-theory">${escapeHtml(q.relatedTheory)}</div>
+              </div>
+            `;
+          }
+        }
+
+        const hasSelection = typeof chosen === "number";
+
+        return `
+          <article class="${cardClass}" id="quiz-card-${q.id}">
+            <div class="q-top">
+              <span class="q-num">문제 ${q.id} / ${QUIZZES.length}</span>
+              ${tagHtml}
+            </div>
+            <h3 class="q-title">${escapeHtml(q.question)}</h3>
+            <div class="options-grid" role="group" aria-label="${q.id}번 문제 선택지">
+              ${optionsHtml}
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button
+                type="button"
+                class="btn btn-primary"
+                onclick="checkSingleQuestion(${q.id})"
+                ${!hasSelection ? "disabled" : ""}
+              >
+                정답 확인
+              </button>
+              ${!hasSelection ? `<span style="font-size:0.88rem;color:var(--text-muted);">먼저 ①~④ 중 하나를 선택하세요.</span>` : ""}
+            </div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      selectedOptions[questionId] = optionIndex;
+      renderQuizQuestions();
+    }
+
+    function checkSingleQuestion(questionId) {
+      const q = QUIZZES.find((item) => item.id === questionId);
+      if (!q) return;
+      const chosen = selectedOptions[questionId];
+      if (typeof chosen !== "number") return;
+
+      checkedQuestions[questionId] = (chosen === q.answerIndex);
+      renderQuizQuestions();
+      updateQuizScoreboard();
+      updateTypingLockState();
+    }
+
+    function getCorrectCount() {
+      return QUIZZES.reduce((acc, q) => acc + (checkedQuestions[q.id] === true ? 1 : 0), 0);
+    }
+
+    function getCheckedCount() {
+      return QUIZZES.reduce((acc, q) => acc + (Object.prototype.hasOwnProperty.call(checkedQuestions, q.id) ? 1 : 0), 0);
+    }
+
+    function isQuizAllCorrect() {
+      return getCorrectCount() === QUIZZES.length;
+    }
+
+    function updateQuizScoreboard() {
+      const correctCount = getCorrectCount();
+      const checkedCount = getCheckedCount();
+      const total = QUIZZES.length;
+      const scorePoints = Math.round((correctCount / total) * 100);
+      const allCorrect = correctCount === total;
+
+      const scoreEl = document.getElementById("quizScoreText");
+      const checkedEl = document.getElementById("quizCheckedText");
+      const badgeEl = document.getElementById("quizUnlockBadge");
+      const btnEl = document.getElementById("quizToTypingBtn");
+
+      if (scoreEl) {
+        scoreEl.textContent = `현재 정답: ${correctCount} / ${total} 문제 (${scorePoints}점)`;
+      }
+      if (checkedEl) {
+        checkedEl.textContent = `채점 완료: ${checkedCount} / ${total} 문제 · ${
+          allCorrect ? "모든 문제를 맞혀 타자게임이 잠금 해제되었습니다!" : "8문제를 모두 맞혀야 타자게임에 입장할 수 있습니다."
+        }`;
+      }
+      if (badgeEl) {
+        if (allCorrect) {
+          badgeEl.className = "unlock-status-badge unlocked";
+          badgeEl.textContent = "[해제 완료] 8문제 모두 정답! 타자게임 입장 가능";
+        } else {
+          badgeEl.className = "unlock-status-badge locked";
+          badgeEl.textContent = `[잠금] ${correctCount}/${total} 정답 · 8문제 모두 맞혀야 해제`;
+        }
+      }
+      if (btnEl) {
+        btnEl.disabled = !allCorrect;
+      }
+    }
+
+    function resetQuiz() {
+      selectedOptions = {};
+      checkedQuestions = {};
+      renderQuizQuestions();
+      updateQuizScoreboard();
+      updateTypingLockState();
+    }
+
+    // ④ 타자게임 잠금 및 진행 (실시간 타자 속도 측정 포함)
+    let typingStartTime = null;       // 첫 입력 시작 시각(ms)
+    let currentWordStartTime = null;  // 현재 단어 입력 시작 시각(ms)
+    let totalCorrectChars = 0;        // 완료된 단어들의 총 글자 수
+    let lastWordDurationSec = null;   // 직전 단어 완료 소요 시간(초)
+    let typingSpeedTimer = null;      // 0.2초 단위 화면 갱신 타이머
+
+    function startTypingSpeedLoop() {
+      stopTypingSpeedLoop();
+      typingSpeedTimer = setInterval(() => {
+        if (currentStep === "typing" && isQuizAllCorrect() && !typingFinishedAll) {
+          updateTypingSpeedDisplay();
+        }
+      }, 200);
+    }
+
+    function stopTypingSpeedLoop() {
+      if (typingSpeedTimer !== null) {
+        clearInterval(typingSpeedTimer);
+        typingSpeedTimer = null;
+      }
+    }
+
+    function formatElapsedTime(totalSeconds) {
+      const sec = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function computeCurrentCpm(nowMs) {
+      if (!typingStartTime || totalCorrectChars <= 0) return 0;
+      const elapsedMinutes = Math.max((nowMs - typingStartTime) / 60000, 1 / 60);
+      return Math.round(totalCorrectChars / elapsedMinutes);
+    }
+
+    function updateTypingSpeedDisplay() {
+      const now = Date.now();
+      const cpmEl = document.getElementById("typingCpmValue");
+      const paceEl = document.getElementById("typingWordPaceValue");
+      const lastWordEl = document.getElementById("typingLastWordSpeed");
+      const elapsedEl = document.getElementById("typingElapsedValue");
+      const charsEl = document.getElementById("typingCorrectCharsValue");
+      const finalSummaryEl = document.getElementById("typingFinalSummary");
+
+      const elapsedSec = typingStartTime ? (now - typingStartTime) / 1000 : 0;
+      const cpm = computeCurrentCpm(now);
+      const avgSecPerWord = typingCompletedCount > 0 ? (elapsedSec / typingCompletedCount) : 0;
+
+      if (cpmEl) cpmEl.textContent = `${cpm} 타/분`;
+      if (paceEl) {
+        paceEl.textContent = typingCompletedCount > 0 ? `${avgSecPerWord.toFixed(1)} 초/단어` : "0.0 초/단어";
+      }
+      if (lastWordEl) {
+        lastWordEl.textContent =
+          lastWordDurationSec !== null ? `직전 단어: ${lastWordDurationSec.toFixed(1)}초` : "직전 단어: -";
+      }
+      if (elapsedEl) elapsedEl.textContent = formatElapsedTime(elapsedSec);
+      if (charsEl) charsEl.textContent = `정답 입력: ${totalCorrectChars}자`;
+      if (finalSummaryEl && typingFinishedAll) {
+        finalSummaryEl.textContent =
+          `최종 타자 속도: ${cpm} 타/분 · 단어당 평균 ${avgSecPerWord.toFixed(1)}초 · 총 소요 시간: ${formatElapsedTime(elapsedSec)}`;
+      }
+    }
+
+    function handleTypingInputActivity() {
+      if (!isQuizAllCorrect() || typingFinishedAll) return;
+      const now = Date.now();
+      if (typingStartTime === null) {
+        typingStartTime = now;
+      }
+      if (currentWordStartTime === null) {
+        currentWordStartTime = now;
+      }
+      startTypingSpeedLoop();
+      updateTypingSpeedDisplay();
+    }
+
+    function bindTypingInputEvents() {
+      const inputEl = document.getElementById("typingInput");
+      if (!inputEl || inputEl.dataset.speedBound === "true") return;
+      inputEl.dataset.speedBound = "true";
+      inputEl.addEventListener("input", handleTypingInputActivity);
+      inputEl.addEventListener("focus", () => {
+        if (typingStartTime !== null && !typingFinishedAll) {
+          startTypingSpeedLoop();
+        }
+      });
+    }
+
+    function updateTypingLockState() {
+      const unlocked = isQuizAllCorrect();
+      const correctCount = getCorrectCount();
+      const total = QUIZZES.length;
+
+      const navTypingBtn = document.getElementById("navTypingBtn");
+      const navTypingIcon = document.getElementById("navTypingIcon");
+      const lockView = document.getElementById("typingLockView");
+      const gameView = document.getElementById("typingGameView");
+      const lockReason = document.getElementById("typingLockReason");
+
+      if (navTypingBtn) {
+        navTypingBtn.classList.toggle("locked", !unlocked);
+      }
+      if (navTypingIcon) {
+        navTypingIcon.textContent = unlocked ? "[열림]" : "[잠금]";
+      }
+
+      if (unlocked) {
+        if (lockView) lockView.style.display = "none";
+        if (gameView) gameView.style.display = "block";
+        bindTypingInputEvents();
+        renderTypingStage();
+      } else {
+        stopTypingSpeedLoop();
+        if (lockView) lockView.style.display = "block";
+        if (gameView) gameView.style.display = "none";
+        if (lockReason) {
+          lockReason.innerHTML =
+            `앞의 <strong>학습 확인 퀴즈 ${total}문제</strong>를 모두 맞혀야 타자게임에 입장할 수 있습니다.<br />` +
+            `현재 <strong>${correctCount} / ${total}</strong> 문제를 맞혔습니다. 한 문제라도 틀리면 잠금이 유지되니, 틀린 문제를 다시 풀어 8문제를 모두 맞혀 주세요!`;
+        }
+      }
+    }
+
+    function renderTypingStage() {
+      if (!isQuizAllCorrect()) return;
+      bindTypingInputEvents();
+
+      const totalWords = TYPING_WORDS.length;
+      const pct = Math.round((typingCompletedCount / totalWords) * 100);
+      const progressText = document.getElementById("typingProgressText");
+      const meterFill = document.getElementById("typingMeterFill");
+      const activeArea = document.getElementById("typingActiveArea");
+      const completeArea = document.getElementById("typingCompleteArea");
+
+      if (progressText) {
+        progressText.textContent = `진행률: ${typingCompletedCount} / ${totalWords} 단어 완료 (${pct}%)`;
+      }
+      if (meterFill) {
+        meterFill.style.width = `${pct}%`;
+      }
+
+      renderWordChipsTrack();
+      updateTypingSpeedDisplay();
+
+      if (typingFinishedAll || typingCompletedCount >= totalWords) {
+        stopTypingSpeedLoop();
+        if (activeArea) activeArea.style.display = "none";
+        if (completeArea) completeArea.style.display = "block";
+        updateTypingSpeedDisplay();
+        return;
+      }
+
+      if (activeArea) activeArea.style.display = "block";
+      if (completeArea) completeArea.style.display = "none";
+
+      const currentItem = TYPING_WORDS[typingCurrentIndex];
+      const idxLabel = document.getElementById("typingWordIndexLabel");
+      const wordDisplay = document.getElementById("targetWordDisplay");
+      const wordHint = document.getElementById("targetWordHint");
+
+      if (idxLabel) idxLabel.textContent = `${typingCurrentIndex + 1}번째 핵심 용어 (${typingCurrentIndex + 1} / ${totalWords})`;
+      if (wordDisplay) wordDisplay.textContent = currentItem.word;
+      if (wordHint) wordHint.textContent = `힌트: ${currentItem.hint}`;
+    }
+
+    function renderWordChipsTrack() {
+      const track = document.getElementById("wordChipsTrack");
+      if (!track) return;
+
+      track.innerHTML = TYPING_WORDS.map((item, idx) => {
+        let cls = "word-chip";
+        let prefix = `${idx + 1}. `;
+        if (idx < typingCompletedCount) {
+          cls += " done";
+          prefix = "[완료] ";
+        } else if (!typingFinishedAll && idx === typingCurrentIndex) {
+          cls += " current";
+          prefix = "[도전중] ";
+        }
+        return `<span class="${cls}">${prefix}${escapeHtml(item.word)}</span>`;
+      }).join("");
+    }
+
+    function checkTypingWord(event) {
+      event.preventDefault();
+      if (!isQuizAllCorrect() || typingFinishedAll) return;
+
+      const inputEl = document.getElementById("typingInput");
+      const msgEl = document.getElementById("typingMessage");
+      if (!inputEl || !msgEl) return;
+
+      const now = Date.now();
+      if (typingStartTime === null) {
+        typingStartTime = now;
+      }
+      if (currentWordStartTime === null) {
+        currentWordStartTime = now;
+      }
+
+      const targetItem = TYPING_WORDS[typingCurrentIndex];
+      const userTyped = inputEl.value.trim();
+
+      if (userTyped === "") {
+        msgEl.className = "typing-msg err";
+        msgEl.textContent = "단어가 비어 있습니다. 화면에 표시된 용어를 입력한 뒤 확인해 주세요.";
+        inputEl.focus();
+        return;
+      }
+
+      if (userTyped === targetItem.word) {
+        const wordElapsedSec = Math.max((now - currentWordStartTime) / 1000, 0.1);
+        lastWordDurationSec = wordElapsedSec;
+        const nonSpaceChars = targetItem.word.replace(/\s+/g, "").length;
+        totalCorrectChars += nonSpaceChars;
+        typingCompletedCount += 1;
+        currentWordStartTime = now;
+        inputEl.value = "";
+
+        if (typingCompletedCount >= TYPING_WORDS.length) {
+          typingFinishedAll = true;
+          renderTypingStage();
+        } else {
+          typingCurrentIndex += 1;
+          renderTypingStage();
+          const currentCpm = computeCurrentCpm(now);
+          msgEl.className = "typing-msg ok";
+          msgEl.textContent =
+            `정답입니다! '${targetItem.word}' (${wordElapsedSec.toFixed(1)}초, 현재 ${currentCpm} 타/분) 완료! ` +
+            `다음 단어 '${TYPING_WORDS[typingCurrentIndex].word}'를 입력해 보세요.`;
+          inputEl.focus();
+        }
+      } else {
+        msgEl.className = "typing-msg err";
+        msgEl.textContent = `오타가 있습니다! 제시된 단어 '${targetItem.word}'를 철자와 띄어쓰기까지 정확히 다시 입력해 주세요.`;
+        inputEl.focus();
+        inputEl.select();
+      }
+    }
+
+    function restartTypingGame() {
+      stopTypingSpeedLoop();
+      typingCurrentIndex = 0;
+      typingCompletedCount = 0;
+      typingFinishedAll = false;
+      typingStartTime = null;
+      currentWordStartTime = null;
+      totalCorrectChars = 0;
+      lastWordDurationSec = null;
+      renderTypingStage();
+      const msgEl = document.getElementById("typingMessage");
+      const inputEl = document.getElementById("typingInput");
+      if (msgEl) {
+        msgEl.className = "typing-msg info";
+        msgEl.textContent = "첫 번째 단어 '기계학습'부터 다시 시작합니다. 입력을 시작하면 속도가 측정됩니다!";
+      }
+      if (inputEl) {
+        inputEl.value = "";
+        inputEl.focus();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
